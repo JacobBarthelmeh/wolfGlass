@@ -328,13 +328,12 @@ def default_source_date_epoch(root):
 
 
 def split_cflags(cflags):
-    """Split a CFLAGS string on whitespace.
+    """Split a deprecated --cflags string on whitespace.
 
-    Deliberately a plain split rather than shlex: --cflags arrives from a Make
-    recipe, so the shell has already removed one layer of quoting. Re-lexing it
-    as shell words would strip a second layer, and shlex's POSIX escape
-    handling would eat the backslashes out of Windows paths --
-    -DPICO_SDK_PATH=C:\\Users\\ci\\sdk becomes C:Userscisdk.
+    The caller's shell has already removed the quoting, so shlex would strip
+    a second layer: quotes, and the backslashes in C:\\Users\\ci\\sdk. A plain
+    split still breaks a spaced value such as -DMSG="hello world" or
+    -I"/opt/my sdk/inc" into two tokens; --cflags-file keeps it whole.
     """
     return cflags.split()
 
