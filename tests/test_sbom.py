@@ -468,6 +468,22 @@ def unit_tests():
                              stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL)
         check(rc != 0, "validator rejects SPDX NOASSERTION versionInfo")
+        cdx_na = os.path.join(d, "na.cdx.json")
+        with open(cdx_na, "w") as f:
+            json.dump({
+                "bomFormat": "CycloneDX", "specVersion": "1.6",
+                "metadata": {"component": {"name": "wolfhsm",
+                                           "version": "1.5.0",
+                                           "properties": [{"a": "b"}]}},
+                "components": [{
+                    "name": "wolfssl", "version": "NOASSERTION",
+                }],
+            }, f)
+        rc = subprocess.call([sys.executable, VALIDATE,
+                              "--require-dep-version", "wolfssl", cdx_na],
+                             stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
+        check(rc != 0, "validator rejects CycloneDX NOASSERTION version")
         spdx_ok = os.path.join(d, "ok.spdx.json")
         with open(spdx_ok, "w") as f:
             json.dump({

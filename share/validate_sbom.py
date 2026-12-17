@@ -48,8 +48,11 @@ def _real_version(value):
 
     SPDX writes the literal NOASSERTION when the version is unknown.
     That string is not empty, and it is not a version a scanner can use.
+    A non-string value (int, None, etc.) is also not a usable version.
     """
-    text = (value or "").strip()
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
     return bool(text) and text != "NOASSERTION"
 
 
@@ -123,14 +126,21 @@ def validate_spdx(path, d, require_deps):
     if not pkgs:
         fail(path, "no packages recorded")
     for dep_name in require_deps:
-        matches = [p for p in pkgs
-                   if dep_name.lower() in (p.get("name") or "").lower()]
+        # Prefer an exact name match; fall back to substring only when
+        # no package carries the name verbatim (e.g. "wolfssl-docs"
+        # should not shadow the real "wolfssl").
+        matches = [p for p in pkgs if p.get("name") == dep_name]
+        if not matches:
+            matches = [p for p in pkgs
+                       if dep_name.lower() in (p.get("name") or "").lower()]
         if not matches:
             fail(path, f"required dependency package matching {dep_name!r} "
                        f"missing")
-        if not _real_version(matches[0].get("versionInfo")):
+        raw = matches[0].get("versionInfo")
+        if not _real_version(raw):
             fail(path, f"dependency package {matches[0].get('name')!r} has "
-                       f"no versionInfo")
+                       f"no usable versionInfo (got {raw!r}; "
+                       f"pass --dep-version or set WOLFSSL_DIR)")
     print(f"OK   [{path}]: {ver}, {len(pkgs)} package(s)")
 
 
