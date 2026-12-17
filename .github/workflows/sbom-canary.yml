@@ -11,11 +11,8 @@ name: SBOM product canary
 # refs/pull/N/head can move after a force-push, and it stays live after
 # the pull request merges. When the pull request merges, delete the pin
 # so the row follows the default branch.
-# wolfMQTT 631: 53cb3322b74ea88a1c03f2bdb52b552be4aad739
-# https://github.com/wolfSSL/wolfMQTT/pull/631
-# wolfHSM 578 is closed. The pin is the head commit
-# 09650e3a93cd192625e90ca414cf9c109141d385
-# https://github.com/wolfSSL/wolfHSM/pull/578
+# wolfMQTT #631: https://github.com/wolfSSL/wolfMQTT/pull/631
+# wolfHSM #580: https://github.com/wolfSSL/wolfHSM/pull/580
 #
 # wolfBoot covers the plain-Make and CMake fragments. wolfTPM and wolfMQTT
 # cover Autotools. wolfHSM covers plain Make. Add a product here only after
@@ -61,11 +58,11 @@ jobs:
             name-prefix: wolftpm
           - product: wolfmqtt
             repository: wolfSSL/wolfMQTT
-            ref: 53cb3322b74ea88a1c03f2bdb52b552be4aad739
+            ref: 382ecb240aba294e8b467804c58c09a5b3ca802f
             name-prefix: wolfmqtt
           - product: wolfhsm
             repository: wolfSSL/wolfHSM
-            ref: 09650e3a93cd192625e90ca414cf9c109141d385
+            ref: aa079baf43aa82a9c4c4496453eeff657a6fe61b
             name-prefix: wolfhsm
     steps:
       - name: Checkout wolfssl-compliance-tooling
