@@ -477,6 +477,7 @@ def unit_tests():
                                            "properties": [{"a": "b"}]}},
                 "components": [{
                     "name": "wolfssl", "version": "NOASSERTION",
+                    "cpe": "cpe:2.3:a:wolfssl:wolfssl:5.9.1:*:*:*:*:*:*:*",
                 }],
             }, f)
         rc = subprocess.call([sys.executable, VALIDATE,
